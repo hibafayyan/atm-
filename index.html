@@ -1,12 +1,254 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=script, initial-scale=1.0">./style.css
-    <link rel="stylesheet" href="./style.css">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Machine</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <script src="./app.js"></script>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+    <!-- ================= LOGIN ATM ================= -->
+
+    <div class="atm-machine" id="loginPage">
+
+        <div class="machine-top">
+            <h2>🏧 ATM MACHINE</h2>
+            <div class="led"></div>
+        </div>
+
+        <div class="screen">
+
+            <h5>WELCOME</h5>
+
+            <p>Please Enter Your PIN</p>
+
+            <input
+                type="password"
+                id="pin"
+                maxlength="4"
+                class="form-control text-center"
+                placeholder="****">
+
+            <button
+                class="btn btn-primary w-100 mt-3"
+                onclick="login()">
+
+                Login
+
+            </button>
+
+        </div>
+
+
+        <!-- CARD SLOT -->
+
+        <div class="slot-section">
+
+            <p class="slot-title">
+                INSERT CARD
+            </p>
+
+            <div class="card-slot">
+
+                <div class="atm-card" id="atmCard">
+
+                    <div class="chip"></div>
+
+                    <h6>Bank Card</h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CASH SLOT -->
+
+        <div class="cash-section">
+
+            <p class="slot-title">
+
+                CASH DISPENSER
+
+            </p>
+
+            <div class="cash-slot"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= ATM DASHBOARD ================= -->
+
+    <div class="atm-machine d-none" id="atmPage">
+
+        <div class="machine-top">
+
+            <h2>🏦 ATM MACHINE</h2>
+
+            <div class="led"></div>
+
+        </div>
+
+
+        <!-- LCD SCREEN -->
+
+        <div class="screen">
+
+            <small>AVAILABLE BALANCE</small>
+
+            <h1>
+
+                Rs.
+
+                <span id="balance">
+
+                    5000
+
+                </span>
+
+            </h1>
+
+        </div>
+
+
+        <!-- INPUT -->
+
+        <input
+            type="number"
+            id="amount"
+            class="form-control mt-4"
+            placeholder="Enter Amount">
+
+
+        <!-- BUTTONS -->
+
+        <div class="row mt-4 g-3">
+
+            <div class="col-6">
+
+                <button
+                    class="btn btn-success w-100"
+                    onclick="deposit()">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    Deposit
+
+                </button>
+
+            </div>
+
+            <div class="col-6">
+
+                <button
+                    class="btn btn-danger w-100"
+                    onclick="withdraw()">
+
+                    <i class="bi bi-dash-circle"></i>
+
+                    Withdraw
+
+                </button>
+
+            </div>
+
+            <div class="col-6">
+
+                <button
+                    class="btn btn-warning w-100"
+                    onclick="checkBalance()">
+
+                    <i class="bi bi-wallet2"></i>
+
+                    Balance
+
+                </button>
+
+            </div>
+
+            <div class="col-6">
+
+                <button
+                    class="btn btn-secondary w-100"
+                    onclick="logout()">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD SLOT -->
+
+        <div class="slot-section mt-4">
+
+            <p class="slot-title">
+
+                CARD SLOT
+
+            </p>
+
+            <div class="card-slot"></div>
+
+        </div>
+
+
+        <!-- CASH SLOT -->
+
+        <div class="cash-section">
+
+            <p class="slot-title">
+
+                CASH DISPENSER
+
+            </p>
+
+            <div class="cash-slot">
+
+                <div class="cash" id="cash"></div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-3">
+
+            <small class="text-light">
+
+                🔒 Secure Banking
+
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="script.js"></script>
+
 </body>
 </html>
+
